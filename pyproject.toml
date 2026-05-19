@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tokenbench"
+version = "0.1.0"
+description = "Pipeline for benchmarking LLM tokenizer costs across languages"
+requires-python = ">=3.10"
+dependencies = [
+    "tiktoken>=0.7",
+    "deep-translator>=1.11",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+    "tqdm>=4.0",
+]
+
+[project.optional-dependencies]
+hf = ["transformers>=4.40", "datasets>=2.0"]
+argos = ["argostranslate>=1.9"]
+all = ["tokenbench[hf,argos]"]
+
+[project.scripts]
+tokenbench = "tokenbench.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tokenbench"]

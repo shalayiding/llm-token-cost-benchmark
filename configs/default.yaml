@@ -1,0 +1,82 @@
+languages:
+  - zh    # Chinese Simplified — site claims 0.92x (cheaper than English!)
+  - ja    # Japanese           — site claims 1.05x
+  - ko    # Korean             — site claims 1.55x
+  - de    # German             — site claims 1.35x
+  - fr    # French             — site claims 1.28x
+  - es    # Spanish            — site claims 1.27x
+  - pt    # Portuguese         — site claims 1.30x
+  - it    # Italian            — site claims 1.25x
+  - nl    # Dutch              — site claims 1.22x
+  - pl    # Polish             — site claims 1.40x
+  - tr    # Turkish            — site claims 1.60x
+  - ru    # Russian            — site claims 1.85x
+  - uk    # Ukrainian          — site claims 1.90x
+  - ar    # Arabic             — site claims 2.10x
+  - hi    # Hindi              — site claims 2.20x
+
+baseline_lang: en
+
+translator:
+  backend: google_free      # google_free | argos
+  rate_limit_delay: 0.6     # seconds between API calls (avoid rate limits)
+  max_retries: 3
+
+tokenizers:
+  - name: cl100k_base       # GPT-3.5 / GPT-4 / Claude
+    type: tiktoken
+    model: cl100k_base
+  - name: o200k_base        # GPT-4o
+    type: tiktoken
+    model: o200k_base
+  - name: qwen2             # Alibaba Qwen2 (public, no login required)
+    type: hf
+    model: Qwen/Qwen2-7B
+  - name: deepseek          # DeepSeek V3 — vocab 129k, matches actual API billing
+    type: hf
+    model: deepseek-ai/DeepSeek-V3
+
+dataset:
+  chunk_size: 500
+  sources:
+    - type: plain_text
+      path: data/raw/sample.txt
+      max_samples: 15
+    - type: hf
+      hf_name: ag_news
+      hf_split: test
+      hf_column: text
+      max_samples: 30
+    - type: hf
+      hf_name: wikitext
+      hf_config: wikitext-2-raw-v1
+      hf_split: test
+      hf_column: text
+      max_samples: 30
+
+output:
+  formats:
+    - console
+    - csv
+    - json
+  path: data/results
+
+cache_dir: cache
+
+# Claims from tokenstree.com — used to compute "Verdict" column
+claimed_ratios:
+  zh: 0.92
+  ja: 1.05
+  ko: 1.55
+  de: 1.35
+  fr: 1.28
+  es: 1.27
+  pt: 1.30
+  it: 1.25
+  nl: 1.22
+  pl: 1.40
+  tr: 1.60
+  ru: 1.85
+  uk: 1.90
+  ar: 2.10
+  hi: 2.20

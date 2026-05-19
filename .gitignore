@@ -1,0 +1,22 @@
+# Virtual environment
+.venv/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Package build
+dist/
+*.egg-info/
+
+# Secrets
+.env
+
+# Generated results (run the notebook to reproduce)
+data/results/*.csv
+data/results/*.json
+data/results/*.png
+
+# Translation cache (large, user-specific)
+cache/translations.json
