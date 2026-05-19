@@ -1,10 +1,10 @@
 # 翻译真的能降低 LLM Token 成本吗？
 
-[translation.tokenstree.com](https://translation.tokenstree.com) 售卖一种中间件，声称将英文提示词翻译成"更便宜"的语言再发给模型，可以节省 API 费用。他们的核心宣传：
+[translation.tokenstree.com](https://translation.tokenstree.com) 售卖一种中间件，声称将英文提示词翻译成"更便宜"的语言再发给模型，可以节省 API 费用。他们在网站上发布了如下各语言 token 成本表（`tiktoken cl100k_base BPE`）：
 
-> *中文的 Token 成本仅为英文的 **0.92×**——把提示词路由到中文，每次 API 调用节省 8%。*
+![tokenstree.com 各语言 token 成本声明](docs/tokenstree_claims.png)
 
-我搭建了这个 benchmark，验证这个说法是否属实。
+我搭建了这个 benchmark，验证这些数字是否准确。
 
 ---
 

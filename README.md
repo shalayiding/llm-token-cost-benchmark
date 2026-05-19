@@ -2,11 +2,11 @@
 
 [中文版 README](README_zh.md)
 
-[translation.tokenstree.com](https://translation.tokenstree.com) sells a middleware that routes your LLM prompts through "cheaper" languages before sending them to the model. Their headline claim:
+[translation.tokenstree.com](https://translation.tokenstree.com) sells a middleware that routes your LLM prompts through "cheaper" languages before sending them to the model. Their published token cost table (`tiktoken cl100k_base BPE`):
 
-> *Chinese costs only **0.92×** English — route your prompts through Chinese and save 8% on every API call.*
+![tokenstree.com claimed token costs by language](docs/tokenstree_claims.png)
 
-I built this benchmark to find out if that's actually true.
+I built this benchmark to verify whether these numbers are accurate.
 
 ---
 
